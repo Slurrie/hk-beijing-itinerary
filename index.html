@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hong Kong &amp; Beijing — 10–16 Oct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Noto+Serif+SC:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14151a;
+    --ink-soft:#1d1f26;
+    --paper:#f3ede1;
+    --hk-cyan:#4fe3d6;
+    --hk-cyan-dim:#2a3a3f;
+    --bj-red:#b7302a;
+    --bj-gold:#c9a15a;
+    --bj-red-dim:#3a2321;
+    --line:rgba(255,255,255,0.09);
+    --text-dim:rgba(243,237,225,0.55);
+    --text-mid:rgba(243,237,225,0.78);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 24px 56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 0%, rgba(79,227,214,0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(183,48,42,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:18px;
+  }
+  .hero-eyebrow span{color:var(--hk-cyan);}
+  .hero-eyebrow em{color:var(--bj-gold); font-style:normal;}
+  h1{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:clamp(38px,7vw,74px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  h1 .cy{color:var(--hk-cyan);}
+  h1 .bj{color:var(--bj-red); background:linear-gradient(180deg, var(--bj-gold), var(--bj-red)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  .hero-sub{
+    margin-top:18px;
+    color:var(--text-mid);
+    font-size:16px;
+    max-width:480px;
+    margin-left:auto; margin-right:auto;
+  }
+  .hero-dates{
+    margin-top:28px;
+    display:inline-flex;
+    gap:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:999px;
+  }
+
+  /* ---------- ROUTE LINE (signature element) ---------- */
+  .route-wrap{ max-width:920px; margin:0 auto; padding:64px 24px 0; position:relative; }
+  .route-line{
+    position:absolute;
+    left:50%;
+    top:0; bottom:0;
+    width:3px;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg,
+      var(--hk-cyan) 0%, var(--hk-cyan) 27%,
+      var(--bj-gold) 27%, var(--bj-red) 35%, var(--bj-red) 100%);
+    opacity:0.35;
+    z-index:0;
+  }
+  @media (max-width:720px){
+    .route-line{ left:26px; }
+  }
+
+  /* ---------- DAY SECTIONS ---------- */
+  .day{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:28px;
+    padding:38px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .day:last-child{border-bottom:none;}
+  @media (max-width:720px){
+    .day{ grid-template-columns:56px 1fr; gap:16px; }
+  }
+  .day-marker{
+    text-align:right;
+    padding-top:4px;
+  }
+  @media (max-width:720px){ .day-marker{ text-align:left; } }
+  .day-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  .day-date{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    font-weight:700;
+    margin-top:2px;
+  }
+  .day.hk .day-date{color:var(--hk-cyan);}
+  .day.bj .day-date{color:var(--bj-gold);}
+
+  .day-city-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:999px;
+    border:1px solid var(--line);
+  }
+  .day.hk .day-city-tag{ color:var(--hk-cyan); border-color:var(--hk-cyan-dim); background:rgba(79,227,214,0.06); }
+  .day.bj .day-city-tag{ color:var(--bj-gold); border-color:rgba(201,161,90,0.3); background:rgba(183,48,42,0.08); }
+  .hanzi{ font-family:'Noto Serif SC',serif; font-size:13px; }
+
+  .stop{
+    display:grid;
+    grid-template-columns:86px 1fr;
+    gap:16px;
+    padding:12px 0;
+  }
+  @media (max-width:560px){ .stop{ grid-template-columns:1fr; gap:4px; } }
+  .stop-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--text-dim);
+    padding-top:2px;
+  }
+  .stop-name{ font-weight:600; font-size:15.5px; }
+  .stop-blurb{ color:var(--text-mid); font-size:14px; margin-top:3px; }
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist-section{
+    max-width:720px;
+    margin:80px auto 0;
+    padding:0 24px;
+  }
+  .section-heading{
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .section-sub{
+    color:var(--text-dim);
+    font-size:14px;
+    margin-bottom:28px;
+  }
+  .check-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:16px 4px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+  }
+  .check-item:hover .check-box{ border-color:var(--bj-gold); }
+  .check-box{
+    width:20px; height:20px;
+    border-radius:5px;
+    border:1.5px solid var(--text-dim);
+    flex-shrink:0;
+    margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.15s, border-color 0.15s;
+  }
+  .check-box::after{
+    content:"";
+    width:10px; height:6px;
+    border-left:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+    transform:rotate(-45deg) translateY(-1px);
+    opacity:0;
+  }
+  .check-item.done .check-box{ background:var(--bj-gold); border-color:var(--bj-gold); }
+  .check-item.done .check-box::after{ opacity:1; }
+  .check-item.done .check-title{ color:var(--text-dim); text-decoration:line-through; text-decoration-color:var(--text-dim); }
+  .check-title{ font-weight:600; font-size:15px; transition:color 0.15s; }
+  .check-desc{ color:var(--text-mid); font-size:13.5px; margin-top:3px; }
+
+  /* ---------- FOOTER NOTE ---------- */
+  .footnote{
+    max-width:720px;
+    margin:60px auto 0;
+    padding:20px 24px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--text-dim);
+    text-align:center;
+  }
+  .footnote strong{ color:var(--text-mid); }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-eyebrow"><span>HONG KONG</span> &nbsp;·&nbsp; <em>BEIJING</em> &nbsp;·&nbsp; 6 NIGHTS</div>
+    <h1><span class="cy">Neon</span> &amp; <span class="bj">Lacquer</span></h1>
+    <p class="hero-sub">A two-city trip — harbour lights and dim sum in Hong Kong, then imperial history, the Wall, and market-hunting in Beijing.</p>
+    <div class="hero-dates">SAT 10 OCT → FRI 16 OCT</div>
+  </section>
+
+  <div class="route-wrap">
+    <div class="route-line"></div>
+
+    <div class="day hk">
+      <div class="day-marker">
+        <div class="day-label">Sat</div>
+        <div class="day-date">10</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Hong Kong <span class="hanzi">香港</span></div>
+        <div class="stop">
+          <div class="stop-time">14:10</div>
+          <div><div class="stop-name">Arrive Hong Kong · CX718</div><div class="stop-blurb">Land HKG, clear immigration, check into the Hopewell Hotel.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-time">Evening</div>
+          <div><div class="stop-name">Dinner &amp; drinks with friends</div><div class="stop-blurb">Lan Kwai Fong or Central — easy reach from the hotel.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day hk">
+      <div class="day-marker">
+        <div class="day-label">Sun</div>
+        <div class="day-date">11</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Hong Kong <span class="hanzi">香港</span></div>
+        <div class="stop"><div class="stop-time">Morning</div><div><div class="stop-name">Victoria Peak</div><div class="stop-blurb">Peak Tram + skyline views — go early to beat the crowds.</div></div></div>
+        <div class="stop"><div class="stop-time">Midday</div><div><div class="stop-name">Lunch with a friend</div><div class="stop-blurb">Central or Sheung Wan.</div></div></div>
+        <div class="stop"><div class="stop-time">Afternoon</div><div><div class="stop-name">PMQ &amp; Sheung Wan streets</div><div class="stop-blurb">Antiques, dried seafood streets, local shopping.</div></div></div>
+        <div class="stop"><div class="stop-time">Evening</div><div><div class="stop-name">Star Ferry &amp; TST promenade</div><div class="stop-blurb">Cross the harbour, catch the 8pm Symphony of Lights.</div></div></div>
+      </div>
+    </div>
+
+    <div class="day bj">
+      <div class="day-marker">
+        <div class="day-label">Mon</div>
+        <div class="day-date">12</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Beijing <span class="hanzi">北京</span></div>
+        <div class="stop"><div class="stop-time">Morning</div><div><div class="stop-name">Fly Hong Kong → Beijing · direct HKG–PEK</div><div class="stop-blurb">Same time zone as HK — lands early afternoon. Check into base-Wangfujing Serviced Apartment.</div></div></div>
+        <div class="stop"><div class="stop-time">Afternoon</div><div><div class="stop-name">Sanlitun shopping</div><div class="stop-blurb">Malls, boutiques, department stores — an easy first taste of Beijing.</div></div></div>
+        <div class="stop"><div class="stop-time">Evening</div><div><div class="stop-name">Nightlife</div><div class="stop-blurb">Sanlitun's bar street or a rooftop bar — good first-night energy.</div></div></div>
+      </div>
+    </div>
+
+    <div class="day bj">
+      <div class="day-marker">
+        <div class="day-label">Tue</div>
+        <div class="day-date">13</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Beijing <span class="hanzi">长城</span></div>
+        <div class="stop"><div class="stop-time">Full day</div><div><div class="stop-name">Mutianyu Great Wall</div><div class="stop-blurb">Less crowded than Badaling — cable car up, toboggan down, ~1.5hr from the city. Book a private guide + transfer.</div></div></div>
+        <div class="stop"><div class="stop-time">Evening</div><div><div class="stop-name">Peking duck dinner</div><div class="stop-blurb">Da Dong or Quanjude — book ahead.</div></div></div>
+      </div>
+    </div>
+
+    <div class="day bj">
+      <div class="day-marker">
+        <div class="day-label">Wed</div>
+        <div class="day-date">14</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Beijing <span class="hanzi">故宫</span></div>
+        <div class="stop"><div class="stop-time">Morning</div><div><div class="stop-name">Tiananmen Square</div><div class="stop-blurb">Outdoor, no advance ticket needed — bring passport for security checks.</div></div></div>
+        <div class="stop"><div class="stop-time">Midday</div><div><div class="stop-name">Forbidden City</div><div class="stop-blurb">Real-name booked ticket — reserve as soon as dates are locked, it sells out days ahead.</div></div></div>
+        <div class="stop"><div class="stop-time">Afternoon</div><div><div class="stop-name">Jingshan Park</div><div class="stop-blurb">Hilltop view straight down over the Forbidden City roofs.</div></div></div>
+        <div class="stop"><div class="stop-time">Evening</div><div><div class="stop-name">Hutongs &amp; Houhai Lake</div><div class="stop-blurb">Old alleyways, lakeside bars and food stalls.</div></div></div>
+      </div>
+    </div>
+
+    <div class="day bj">
+      <div class="day-marker">
+        <div class="day-label">Thu</div>
+        <div class="day-date">15</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Beijing <span class="hanzi">购物</span></div>
+        <div class="stop"><div class="stop-time">Full day</div><div><div class="stop-name">Zhongguancun tech shopping</div><div class="stop-blurb">Beijing's tech district — computer parts, smart home gear, electronics malls. Worth an unhurried visit.</div></div></div>
+        <div class="stop"><div class="stop-time">Late afternoon</div><div><div class="stop-name">Silk Street Market</div><div class="stop-blurb">Central, bargaining expected, good for souvenirs.</div></div></div>
+        <div class="stop"><div class="stop-time">Evening</div><div><div class="stop-name">Farewell dinner &amp; pack</div><div class="stop-blurb">Last night in Beijing.</div></div></div>
+      </div>
+    </div>
+
+    <div class="day bj">
+      <div class="day-marker">
+        <div class="day-label">Fri</div>
+        <div class="day-date">16</div>
+      </div>
+      <div>
+        <div class="day-city-tag">Departure <span class="hanzi">再见</span></div>
+        <div class="stop"><div class="stop-time">Morning</div><div><div class="stop-name">Free morning / last-minute shopping</div><div class="stop-blurb">Keep it light — flight is early afternoon.</div></div></div>
+        <div class="stop"><div class="stop-time">13:40–17:25</div><div><div class="stop-name">Fly Beijing → Hong Kong · CX391</div><div class="stop-blurb">Arrive HKG.</div></div></div>
+        <div class="stop"><div class="stop-time">19:05</div><div><div class="stop-name">Connect to Jakarta · CX797</div><div class="stop-blurb">~1h40m connection — clears HK transfer again, tight but workable.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="checklist-section">
+    <div class="section-heading">Booking checklist</div>
+    <div class="section-sub">Tap to check off as you go — nothing is saved, so use this as a working list.</div>
+
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Book the Monday HKG → PEK flight</div><div class="check-desc">Direct flight confirmed cheaper and simpler than routing via Shenzhen.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Confirm Hopewell Hotel, Hong Kong</div><div class="check-desc">2 nights, Sat 10 – Sun 11 Oct.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Confirm base-Wangfujing Serviced Apartment, Beijing</div><div class="check-desc">4 nights, Mon 12 – Fri 16 Oct.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Book Great Wall private tour (Tuesday)</div><div class="check-desc">Mutianyu — guide, transfer, cable car/toboggan included.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Book Forbidden City tour / real-name tickets (Wednesday)</div><div class="check-desc">Sells out days ahead — book as soon as dates are locked.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Sort connectivity for mainland China</div><div class="check-desc">eSIM/VPN, plus Alipay or WeChat Pay for cashless shopping.</div></div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('done')">
+      <div class="check-box"></div>
+      <div><div class="check-title">Reconfirm the Friday HKG connection</div><div class="check-desc">~1h40m between CX391 arrival and CX797 departure — check with Cathay.</div></div>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <strong>Visa-free</strong> for both AU and DE passports — 30 days mainland China, 90 days Hong Kong. No visa application needed. Passport validity: check 6+ months remaining before departure.
+  </div>
+
+</body>
+</html>
